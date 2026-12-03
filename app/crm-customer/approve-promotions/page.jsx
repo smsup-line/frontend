@@ -17,6 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Content } from '@/components/layouts/crm/components/content';
 import { toast } from 'sonner';
+import { offerPrint } from '@/lib/print-slip';
 import { promotionHistoryApi, employeeApi, customerTokenLineApi, pointsApi, approvePromotionApi, customerNameApi, promotionNameApi } from '@/lib/api';
 import { getShopId } from '@/lib/utils';
 import Link from 'next/link';
@@ -227,7 +228,14 @@ export default function ApprovePromotionsPage() {
         promotion_history_id: historyItem.id,
       });
 
-      toast.success('อนุมัติโปรโมชั่นสำเร็จ');
+      offerPrint('อนุมัติโปรโมชั่นสำเร็จ', {
+        title: 'ใช้โปรโมชั่น',
+        emphasis: `-${historyItem.points_used || historyItem.points || 0} คะแนน`,
+        lines: [
+          { label: 'โปรโมชั่น', value: promotionName },
+          { label: 'ลูกค้า', value: customerName },
+        ],
+      });
       
       // Reload list
       await loadPendingPromotions();

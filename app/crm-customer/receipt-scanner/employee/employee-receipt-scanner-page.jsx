@@ -25,6 +25,7 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Content } from '@/components/layouts/crm/components/content';
 import { toast } from 'sonner';
+import { offerPrint } from '@/lib/print-slip';
 import { receiptsApi, employeeApi, pointsApi } from '@/lib/api';
 import { getShopId } from '@/lib/utils';
 import { readReceiptAmount } from '@/lib/receipt-ocr';
@@ -321,7 +322,15 @@ export default function EmployeeReceiptScannerPage() {
               detail: 'สแกนใบเสร็จ',
               points: pointsToAdd,
             });
-            toast.success(`อนุมัติใบเสร็จและเพิ่มคะแนน ${pointsToAdd} คะแนนให้ลูกค้าแล้ว`);
+            offerPrint(`อนุมัติใบเสร็จและเพิ่มคะแนน ${pointsToAdd} คะแนนให้ลูกค้าแล้ว`, {
+              title: 'อนุมัติใบเสร็จ',
+              emphasis: `+${pointsToAdd} คะแนน`,
+              lines: [
+                { label: 'ลูกค้า', value: receipt.customer_name || receipt.customer?.name || '-' },
+                { label: 'ยอดใบเสร็จ', value: `${totalCheckTaxValue} บาท` },
+                { label: 'รายการ', value: 'สแกนใบเสร็จ' },
+              ],
+            });
           } else {
             toast.success('อนุมัติใบเสร็จแล้ว (ไม่สามารถคำนวณคะแนนได้ - rate_total_point ไม่ถูกตั้งค่า)');
           }

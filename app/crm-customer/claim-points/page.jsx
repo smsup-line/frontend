@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import { toast } from 'sonner';
+import { offerPrint } from '@/lib/print-slip';
 import { Button } from '@/components/ui/button';
 import { pointsApi } from '@/lib/api';
 
@@ -128,7 +129,13 @@ function ClaimPoints() {
     try {
       setClaiming(true);
       const result = await pointsApi.claimQR(code);
-      toast.success(`ได้รับ ${result.points} คะแนนแล้ว`);
+      offerPrint(`ได้รับ ${result.points} คะแนนแล้ว`, {
+        title: 'ให้คะแนนสะสม',
+        emphasis: `+${result.points} คะแนน`,
+        lines: [
+          { label: 'รายการ', value: result.detail || info?.detail || 'รับคะแนนจาก QR' },
+        ],
+      });
       router.replace('/crm-customer/points-history');
     } catch (error) {
       toast.error(error.message || 'รับคะแนนไม่สำเร็จ');

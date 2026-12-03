@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Phone, Shield } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { offerPrint } from '@/lib/print-slip';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import {
@@ -141,7 +142,15 @@ export default function VerifyPhonePage() {
           }
         }
 
-        toast.success('ยืนยัน OTP สำเร็จ');
+        const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
+        offerPrint('ยืนยัน OTP สำเร็จ', {
+          title: 'สมาชิกใหม่',
+          emphasis: 'ยินดีต้อนรับ',
+          lines: [
+            { label: 'ลูกค้า', value: savedUser.name || '-' },
+            { label: 'เบอร์', value: phoneNumber },
+          ],
+        });
         const next = sessionStorage.getItem('post_login_next');
         if (next && next.startsWith('/crm-customer/claim-points')) {
           sessionStorage.removeItem('post_login_next');

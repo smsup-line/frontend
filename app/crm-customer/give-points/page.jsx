@@ -19,6 +19,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Content } from '@/components/layouts/crm/components/content';
 import { toast } from 'sonner';
+import { offerPrint } from '@/lib/print-slip';
 import { authApi, customerApi, employeeApi, pointsApi } from '@/lib/api';
 import { getShopId } from '@/lib/utils';
 import Link from 'next/link';
@@ -139,7 +140,15 @@ export default function GivePointsPage() {
         detail: trimmedDetail,
         points: pointsValue,
       });
-      toast.success(`เพิ่ม ${pointsValue} คะแนนให้ ${foundCustomer.name || 'ลูกค้า'} แล้ว ลูกค้าได้รับทันที`);
+      offerPrint(`เพิ่ม ${pointsValue} คะแนนให้ ${foundCustomer.name || 'ลูกค้า'} แล้ว`, {
+        title: 'ให้คะแนนสะสม',
+        emphasis: `+${pointsValue} คะแนน`,
+        lines: [
+          { label: 'ลูกค้า', value: foundCustomer.name || '-' },
+          { label: 'เบอร์', value: foundCustomer.phone || phone },
+          { label: 'รายการ', value: trimmedDetail },
+        ],
+      });
       setPhone('');
       setPoints('');
       setDetail('');
