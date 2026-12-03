@@ -86,7 +86,8 @@ export default function CrmCustomerLayout({ children }) {
       pathname === '/crm-customer/approve-promotions' ||
       pathname === '/crm-customer/promotions' ||
       pathname === '/crm-customer/give-points' ||
-      pathname === '/crm-customer/claim-points') {
+      pathname === '/crm-customer/claim-points' ||
+      pathname === '/crm-customer/print-sunmi') {
     return <AuthGuard>{children}</AuthGuard>;
   }
 
